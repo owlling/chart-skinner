@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图表调色盘</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- 左侧边栏 -->
+    <aside class="sidebar">
+      <!-- 为 hiddenInset 交通灯预留空间 -->
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-brand">
+        <img src="../assets/icon.svg" class="brand-logo" alt="logo">
+        <div class="brand-text">
+          <div class="brand-name"><span class="brand-ocean">Owlling</span><span class="brand-palette">Palette</span></div>
+          <div class="brand-subtitle">图表调色盘 · 一键优化图表颜色</div>
+        </div>
+      </div>
+
+      <!-- 添加或拖入文件按钮 -->
+      <button class="btn-add-file" id="dropZone">
+        添加或拖入文件
+      </button>
+
+      <!-- 文件列表 -->
+      <div class="sidebar-files" id="sidebarFiles" style="display:none;">
+        <div class="sidebar-label">
+          <span>文件</span>
+          <button id="btnClearFiles" class="btn-text">清空</button>
+        </div>
+        <div class="file-list" id="fileItems"></div>
+      </div>
+
+      <!-- 已识别图表 -->
+      <div class="sidebar-charts" id="sidebarCharts" style="display:none;">
+        <div class="sidebar-label">
+          <span>已识别图表</span>
+          <div class="scope-pills">
+            <button class="pill active" data-scope="all">全部</button>
+            <button class="pill" data-scope="pages">页面</button>
+            <button class="pill" data-scope="selected">自选</button>
+          </div>
+        </div>
+        <div class="chart-tree" id="chartTree"></div>
+      </div>
+
+      <!-- 底部文案：仅无文件时显示 -->
+      <div class="sidebar-footer" id="sidebarFooter">
+        <div class="footer-line1">支持 ppt/doc/xls/keynote/pages/numbers 文件</div>
+        <div class="footer-line2">Powered by <a href="https://owlling.com/" target="_blank" rel="noopener noreferrer">owlling</a></div>
+      </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+      <div class="workspace-card">
+        <div class="card-body">
+          <div class="card-header">
+            <h1 class="card-title">配色方案</h1>
+            <p class="card-subtitle">选择预设皮肤或自定义配色，一键应用到文档图表</p>
+          </div>
+
+          <!-- 预设皮肤：推荐配色网格 -->
+          <section class="preset-section">
+            <div class="preset-group-label">推荐配色</div>
+            <div class="preset-grid" id="presetGrid"></div>
+          </section>
+
+          <!-- 自定义配色 -->
+          <section class="custom-section">
+            <h2 class="section-label">自定义配色</h2>
+            <div class="custom-row">
+              <div class="custom-colors" id="customColors"></div>
+              <button id="btnApplyCustom" class="btn-outline">使用此配色</button>
+            </div>
+          </section>
+
+          <!-- 当前配色 -->
+          <section class="current-section" id="currentSkinSection" style="display:none;">
+            <div class="section-header">
+              <h2 class="section-label">当前配色</h2>
+              <span class="skin-tag" id="currentSkinName"></span>
+            </div>
+            <div class="color-preview-bar" id="colorPreviewBar"></div>
+          </section>
+
+          <!-- 导出 -->
+          <div class="export-section">
+            <button id="btnApplySkin" class="btn-export" disabled>
+              <span>一键换肤</span>
+            </button>
+            <p class="export-hint" id="actionHint">请先添加文件并选择配色方案</p>
+          </div>
+
+          <!-- 结果 -->
+          <div class="result-card" id="resultSection" style="display:none;">
+            <div class="result-icon">
+              <img src="../assets/IconFridaySolidSuccess.svg" alt="成功" class="result-icon-img">
+            </div>
+            <div class="result-info">
+              <p class="result-title">换肤完成！</p>
+              <p class="result-detail" id="resultDetail"></p>
+            </div>
+            <button id="btnOpenFolder" class="btn-ghost">在访达中显示</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 拖拽遮罩 -->
+  <div class="drag-overlay" id="dragOverlay" style="display:none;">
+    <div class="drag-overlay-content">
+      <div class="drag-overlay-icon">📁</div>
+      <p>松开鼠标上传文件</p>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-overlay" id="loadingOverlay" style="display:none;">
+    <div class="loading-spinner"></div>
+    <p id="loadingText">处理中...</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
